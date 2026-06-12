@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background: #f8fafc;
+  color: #020617;
+}
+
+.card {
+  @apply rounded-3xl bg-white border border-slate-100 shadow-sm;
+}
+
+.btn-primary {
+  @apply rounded-2xl bg-emerald-600 px-5 py-3 font-bold text-white hover:bg-emerald-700 transition;
+}
+
+.btn-dark {
+  @apply rounded-2xl bg-slate-950 px-5 py-3 font-bold text-white hover:bg-slate-800 transition;
+}
