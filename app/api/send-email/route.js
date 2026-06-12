@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 function htmlTemplate({ title, message, ctaText, ctaUrl }) {
   return `
     <div style="font-family:Arial,sans-serif;background:#f8fafc;padding:32px;">
@@ -23,8 +21,18 @@ function htmlTemplate({ title, message, ctaText, ctaUrl }) {
 
 export async function POST(request) {
   try {
-    const body = await request.json();
+    const apiKey = process.env.RESEND_API_KEY;
 
+    if (!apiKey) {
+      return NextResponse.json(
+        { error: "Email service is not configured yet." },
+        { status: 503 }
+      );
+    }
+
+    const resend = new Resend(apiKey);
+
+    const body = await request.json();
     const { to, subject, title, message, ctaText, ctaUrl } = body;
 
     if (!to || !subject || !message) {
@@ -34,7 +42,8 @@ export async function POST(request) {
       );
     }
 
-    const fromEmail = process.env.RESEND_FROM_EMAIL || "MedBalkan <onboarding@resend.dev>";
+    const fromEmail =
+      process.env.RESEND_FROM_EMAIL || "MedBalkan <onboarding@resend.dev>";
 
     const { data, error } = await resend.emails.send({
       from: fromEmail,
